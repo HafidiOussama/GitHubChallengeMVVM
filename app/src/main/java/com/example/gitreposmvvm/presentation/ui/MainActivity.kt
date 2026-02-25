@@ -94,12 +94,13 @@ import com.example.gitreposmvvm.presentation.state.UiState
 import com.example.gitreposmvvm.presentation.viewmodel.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-/*
+
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: MainViewModel by viewModels()
+    private val adapter = RepositoryAdapter()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -107,62 +108,15 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Appel API
-        viewModel.fetchRepositories(1)
-
-        // Observer le StateFlow
-        lifecycleScope.launch {
-            viewModel.state.collect { state ->
-                when (state) {
-
-                    is UiState.Loading -> {
-                        binding.textView.text = "Loading..."
-                    }
-
-                    is UiState.Success -> {
-                        val repos: List<Repository> = state.data
-
-                        binding.textView.text =
-                            repos.joinToString("\n\n") { repo ->
-                                repo.name
-                            }
-                    }
-
-                    is UiState.Error -> {
-                        binding.textView.text = state.message
-                    }
-                }
-            }
-        }
-    }
-}
-
- */
-@AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
-
-    private val viewModel: MainViewModel by viewModels()
-    private lateinit var recyclerView: RecyclerView
-    private lateinit var progressBar: ProgressBar
-
-    private val adapter = RepositoryAdapter()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        recyclerView = findViewById(R.id.recyclerView)
-        progressBar = findViewById(R.id.progressBar)
-
         val layoutManager = LinearLayoutManager(this)
-        recyclerView.layoutManager = layoutManager
-        recyclerView.adapter = adapter
+        binding.recyclerView.layoutManager = layoutManager
+        binding.recyclerView.adapter = adapter
 
         observeData()
 
         viewModel.loadRepositories()
 
-        recyclerView.addOnScrollListener(object :
+        binding.recyclerView.addOnScrollListener(object :
             RecyclerView.OnScrollListener() {
 
             override fun onScrolled(
@@ -170,8 +124,6 @@ class MainActivity : AppCompatActivity() {
                 dx: Int,
                 dy: Int
             ) {
-                super.onScrolled(recyclerView, dx, dy)
-
                 val visibleItemCount = layoutManager.childCount
                 val totalItemCount = layoutManager.itemCount
                 val firstVisibleItemPosition =
@@ -192,16 +144,16 @@ class MainActivity : AppCompatActivity() {
                 when (state) {
 
                     is UiState.Loading -> {
-                        progressBar.visibility = View.VISIBLE
+                        binding.progressBar.visibility = View.VISIBLE
                     }
 
                     is UiState.Success -> {
-                        progressBar.visibility = View.GONE
+                        binding.progressBar.visibility = View.GONE
                         adapter.addRepositories(state.data)
                     }
 
                     is UiState.Error -> {
-                        progressBar.visibility = View.GONE
+                        binding.progressBar.visibility = View.GONE
                     }
                 }
             }

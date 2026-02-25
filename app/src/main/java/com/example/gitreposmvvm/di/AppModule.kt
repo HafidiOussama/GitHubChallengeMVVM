@@ -14,7 +14,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object AppModule {
+object  AppModule {
 
     private const val BASE_URL = "https://api.github.com/"
 

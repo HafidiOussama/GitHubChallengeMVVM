@@ -19,6 +19,7 @@ class RepositoryAdapter :
     class RepositoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val avatar: ImageView = view.findViewById(R.id.avatar)
         val name: TextView = view.findViewById(R.id.name)
+
         val description: TextView = view.findViewById(R.id.description)
         val author: TextView = view.findViewById(R.id.author)
         val stars: TextView = view.findViewById(R.id.stars)
