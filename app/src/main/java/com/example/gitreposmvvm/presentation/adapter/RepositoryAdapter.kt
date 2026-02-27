@@ -11,15 +11,13 @@ import com.bumptech.glide.Glide
 import com.example.gitreposmvvm.R
 import com.example.gitreposmvvm.domain.model.Repository
 
-class RepositoryAdapter :
-    RecyclerView.Adapter<RepositoryAdapter.RepositoryViewHolder>() {
+class RepositoryAdapter : RecyclerView.Adapter<RepositoryAdapter.RepositoryViewHolder>() {
 
     private val items = mutableListOf<Repository>()
 
     class RepositoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val avatar: ImageView = view.findViewById(R.id.avatar)
         val name: TextView = view.findViewById(R.id.name)
-
         val description: TextView = view.findViewById(R.id.description)
         val author: TextView = view.findViewById(R.id.author)
         val stars: TextView = view.findViewById(R.id.stars)
@@ -33,12 +31,10 @@ class RepositoryAdapter :
 
     override fun onBindViewHolder(holder: RepositoryViewHolder, position: Int) {
         val repo = items[position]
-
         holder.name.text = repo.name
         holder.description.text = repo.description ?: "No description"
         holder.author.text = repo.owner
         holder.stars.text = "⭐ ${repo.stars}"
-
         Glide.with(holder.avatar.context)
             .load(repo.avatarUrl)
             .circleCrop()
@@ -47,9 +43,9 @@ class RepositoryAdapter :
 
     override fun getItemCount(): Int = items.size
 
-    fun addRepositories(newItems: List<Repository>) {
-        val start = items.size
+    fun setRepositories(newItems: List<Repository>) {
+        items.clear()  // Remplace l'ancienne page
         items.addAll(newItems)
-        notifyItemRangeInserted(start, newItems.size)
+        notifyDataSetChanged()
     }
 }
